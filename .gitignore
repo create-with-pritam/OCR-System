@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+ocr_env/
+
+# Django
+db.sqlite3
+media/
+staticfiles/
+
+# OCR / ML
+*.onnx
+*.pth
+*.pt
+*.h5
+*.weights
+
+# Data / Bills
+*.pdf
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+

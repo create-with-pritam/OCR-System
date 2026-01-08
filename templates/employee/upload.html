@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title text-center mb-4">Upload Medical Bill</h3>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="bill_file" class="form-label">Select Bill (Image or PDF)</label>
+                        <input type="file" class="form-control" id="bill_file" name="bill_file" required>
+                    </div>
+                    <div class="alert alert-info py-2">
+                        <small>Supported formats: JPG, PNG, PDF. Max size: 5MB.</small>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Process Bill</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="mt-4 text-center">
+            <a href="{% url 'employee_dashboard' %}" class="text-decoration-none">&larr; Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

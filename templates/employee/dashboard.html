@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <h2>Employee Dashboard</h2>
+            <a href="{% url 'upload_bill' %}" class="btn btn-primary">Upload New Bill</a>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h5 class="card-title mb-4">Your Claims</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date Uploaded</th>
+                        <th>Hospital</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in bills %}
+                    <tr>
+                        <td>#{{ bill.id }}</td>
+                        <td>{{ bill.uploaded_at|date:"d M Y" }}</td>
+                        <td>{{ bill.hospital_name|default:"Processing..." }}</td>
+                        <td>INR {{ bill.total_amount }}</td>
+                        <td>
+                            <span
+                                class="badge {% if bill.status == 'completed' %}bg-success{% elif bill.status == 'failed' %}bg-danger{% else %}bg-warning{% endif %}">
+                                {{ bill.status|capfirst }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'view_bill' bill.id %}" class="btn btn-sm btn-outline-info">View Details</a>
+                            {% if bill.status == 'completed' %}
+                            <a href="{% url 'download_report' bill.id %}"
+                                class="btn btn-sm btn-outline-primary">Download Report</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No bills uploaded yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

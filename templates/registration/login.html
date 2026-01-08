@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | OCR Auditor</title>
+    <!-- Google Fonts Imports -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Open+Sans+Condensed:wght@700&family=Nico+Moji&display=swap"
+        rel="stylesheet">
+    <!-- Fallback if Nico Moji is not available (it's a niche Japanese font usually served via specific CDNs or local fonts) -->
+    <style>
+        @font-face {
+            font-family: 'Nico Moji';
+            src: url('https://fonts.gstatic.com/s/nicomoji/v1/...') format('woff2');
+            /* Placeholder if needed, but we'll use a standard fallback */
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Gradient Background as requested */
+            background: linear-gradient(180deg, #6E00FF 0%, rgba(38, 25, 55, 0.84) 77%);
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Inner Eclipse */
+        .eclipse {
+            width: 772px;
+            height: 742px;
+            background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.21) 0%, rgba(253, 253, 253, 0.21) 50%) bottom right / 50% 50% no-repeat,
+                linear-gradient(to bottom left, rgba(0, 0, 0, 0.21) 0%, rgba(253, 253, 253, 0.21) 50%) bottom left / 50% 50% no-repeat,
+                linear-gradient(to top left, rgba(0, 0, 0, 0.21) 0%, rgba(253, 253, 253, 0.21) 50%) top left / 50% 50% no-repeat,
+                linear-gradient(to top right, rgba(0, 0, 0, 0.21) 0%, rgba(253, 253, 253, 0.21) 50%) top right / 50% 50% no-repeat;
+            border-radius: 9999px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        /* OCR Text */
+        .ocr-text {
+            width: 350px;
+            /* Slightly adjusted to fit content better */
+            text-align: center;
+            color: white;
+            font-size: 40px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 400;
+            word-wrap: break-word;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Form Container */
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-login-label {
+            width: 319.42px;
+            text-align: center;
+            color: black;
+            font-size: 32px;
+            font-family: 'Nico Moji', sans-serif;
+            font-weight: 400;
+            word-wrap: break-word;
+            margin-bottom: 10px;
+        }
+
+        /* Input Boxes */
+        .input-box {
+            width: 502px;
+            height: 67px;
+            background: white;
+            border: 3px black solid;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        .input-box input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            text-align: center;
+            font-size: 24px;
+            font-family: 'Nico Moji', sans-serif;
+            color: black;
+        }
+
+        .input-box input::placeholder {
+            color: rgba(0, 0, 0, 0.19);
+            font-family: 'Nico Moji', sans-serif;
+            font-size: 28px;
+        }
+
+        /* Forgot Password */
+        .forgot-password {
+            width: 393.77px;
+            text-align: center;
+            color: black;
+            font-size: 15px;
+            font-family: 'Open Sans Condensed', sans-serif;
+            font-weight: 700;
+            text-decoration: underline;
+            word-wrap: break-word;
+            cursor: pointer;
+            margin-top: -10px;
+        }
+
+        /* Login Button */
+        .login-btn-container {
+            width: 178px;
+            height: 64px;
+            background: white;
+            border-radius: 53px;
+            border: 3px black solid;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            margin-top: 10px;
+        }
+
+        .login-btn-container:hover {
+            transform: scale(1.05);
+            background: #f0f0f0;
+        }
+
+        .login-btn-container button {
+            background: transparent;
+            border: none;
+            color: black;
+            font-size: 24px;
+            font-family: 'Nico Moji', sans-serif;
+            font-weight: 400;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Responsive scaling for smaller screens */
+        @media (max-width: 800px) {
+            .eclipse {
+                width: 90vw;
+                height: 90vw;
+            }
+
+            .input-box {
+                width: 80vw;
+            }
+
+            .ocr-text {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="eclipse">
+            <!-- OCR Title -->
+            <div class="ocr-text">
+                Optical<br />Character<br />Recognition
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" method="post">
+                {% csrf_token %}
+
+                <div class="user-login-label">USER LOGIN</div>
+
+                <div class="input-box">
+                    <input type="text" name="username" placeholder="USERNAME" required autofocus>
+                </div>
+
+                <div class="input-box">
+                    <input type="password" name="password" placeholder="PASSWORD" required>
+                </div>
+
+                <div class="forgot-password">
+                    FORGOT YOUR PASSWORD?
+                </div>
+
+                <div class="login-btn-container">
+                    <button type="submit">LOGIN</button>
+                </div>
+
+                {% if form.errors %}
+                <div style="color: red; font-size: 12px; margin-top: 5px;">
+                    Invalid username or password.
+                </div>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
